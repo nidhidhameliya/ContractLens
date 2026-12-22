@@ -20,7 +20,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata = {
-  title: "ContractLens — Premium Contract Intelligence",
+  title: "ContractLens(Termora) — Premium Contract Intelligence",
   description:
   "Enterprise-grade AI contract risk monitoring and automated approval system."
 };

@@ -1,13 +1,14 @@
 """
-ContractLens — Team Management API
+Termora — Team Management API
 Admin-only: list org members, invite new users, update roles, remove users.
 """
 
 import logging
+import secrets
+import bcrypt
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from pydantic import BaseModel, EmailStr
-from passlib.context import CryptContext
 
 from app.core.database import get_db
 from app.core.jwt import get_current_user
@@ -15,7 +16,6 @@ from app.users.user import User, UserRole
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
-pwd_ctx = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 
 def _require_admin(current_user: User):
@@ -69,12 +69,12 @@ def invite_user(
         raise HTTPException(status_code=409, detail="A user with this email already exists.")
 
     # Generate a temporary password — in production, send an invite email instead
-    temp_password = f"ContractLens-{body.email.split('@')[0]}-2025!"
+    temp_password = secrets.token_urlsafe(24)
     new_user = User(
         org_id=current_user.org_id,
         email=body.email,
         full_name=body.full_name or body.email.split("@")[0].title(),
-        password_hash=pwd_ctx.hash(temp_password),
+        password_hash=bcrypt.hashpw(temp_password.encode(), bcrypt.gensalt()).decode(),
         role=body.role,
     )
     db.add(new_user)

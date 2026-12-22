@@ -75,7 +75,7 @@ export default function LoginPage() {
             className="text-xl font-semibold"
             style={{ color: "var(--text-primary)", letterSpacing: "-0.025em" }}
           >
-            ContractLens
+            ContractLens(Termora)
           </h1>
           <p className="text-xs mt-1" style={{ color: "var(--text-tertiary)" }}>
             AI Contract Risk Intelligence
@@ -292,7 +292,7 @@ export default function LoginPage() {
           className="text-center text-[11px] mt-5"
           style={{ color: "var(--text-disabled)" }}
         >
-          ContractLens · Contract Intelligence · MCP-powered
+          ContractLens(Termora) · Contract Intelligence · MCP-powered
         </p>
       </div>
     </div>

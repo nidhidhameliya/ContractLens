@@ -1,5 +1,5 @@
 """
-ContractLens — FastAPI Application Entrypoint
+Termora — FastAPI Application Entrypoint
 """
 
 import threading
@@ -50,7 +50,7 @@ async def lifespan(app: FastAPI):
     scheduler.shutdown()
 
 app = FastAPI(
-    title="ContractLens API",
+    title="Termora API",
     description="AI Agent Pipeline for SaaS & Vendor Contract Risk Monitoring",
     version="1.0.0",
     docs_url="/docs",
@@ -71,7 +71,7 @@ app.add_middleware(
 
 @app.get("/health", tags=["Health"])
 def health_check():
-    return {"status": "ok", "service": "ContractLens API"}
+    return {"status": "ok", "service": "Termora API"}
 
 
 from app.users.auth_router import router as auth_router
@@ -89,7 +89,7 @@ from app.reports.export import router as export_router
 from app.reports.vendors import router as vendors_router
 from app.users.team_router import router as team_router
 from app.integrations.webhooks_router import router as webhooks_router
-from app.intelligence.chat import router as chat_router
+from app.chat import router as chat_router
 
 app.include_router(auth_router, prefix="/auth", tags=["Auth"])
 app.include_router(contracts_router, prefix="/contracts", tags=["Contracts"])
@@ -106,5 +106,5 @@ app.include_router(export_router, prefix="/export", tags=["Export"])
 app.include_router(vendors_router, prefix="/vendors", tags=["Vendors"])
 app.include_router(team_router, prefix="/team", tags=["Team"])
 app.include_router(webhooks_router, prefix="/webhooks", tags=["Webhooks"])
-app.include_router(chat_router, prefix="/chat", tags=["Chat"])
+app.include_router(chat_router, tags=["AI Chat"])
 

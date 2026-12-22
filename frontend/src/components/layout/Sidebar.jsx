@@ -139,7 +139,7 @@ export default function Sidebar({ collapsed, onToggle }) {
                 whiteSpace: "nowrap",
               }}
             >
-              ContractLens
+              ContractLens(Termora)
             </p>
             <p
               style={{
